@@ -1,0 +1,16 @@
+{
+  "base": {
+    "school_id": "lhphs",
+    "date": "2026-03-13",
+    "enrolled": 820,
+    "eligible": 760,
+    "normal_prep": 730,
+    "menu_name": "Cheese pizza",
+    "menu_popularity": 1.075
+  },
+  "changes": {
+    "trip_students": 80,
+    "rain_probability": 0.7,
+    "rain_inches": 0.9
+  }
+}
