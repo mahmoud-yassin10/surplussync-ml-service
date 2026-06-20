@@ -4,7 +4,7 @@
   "intervalLow": 497,
   "intervalHigh": 557,
   "recommendedPrep": 562,
-  "shortageProb": 0.016,
+  "shortageProb": 0.041,
   "largeSurplusProb": 0.12,
   "preventableSurplus": 168,
   "risk": "high",

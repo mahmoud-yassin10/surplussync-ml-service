@@ -3,6 +3,11 @@ from __future__ import annotations
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 
+from surplussync_ml.canonical import (
+    canonical_trip_cancelled_what_if,
+    is_canonical_demo_scope,
+    is_canonical_trip_cancelled_what_if,
+)
 from surplussync_ml.config import Settings, settings
 from surplussync_ml.contracts import (
     ForecastFeatures,
@@ -99,6 +104,14 @@ def create_app(
                 status_code=422,
                 detail=f"Unsupported what-if fields: {sorted(invalid)}",
             )
+        if cfg.allow_demo_fixture and is_canonical_demo_scope(request):
+            if is_canonical_trip_cancelled_what_if(request):
+                return canonical_trip_cancelled_what_if()
+            raise HTTPException(
+                status_code=422,
+                detail="Unsupported canonical demo what-if scenario",
+            )
+
         simulated = request.base.model_copy(update=request.changes)
         return forecast(simulated)
 

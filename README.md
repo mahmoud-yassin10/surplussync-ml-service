@@ -67,11 +67,19 @@ Key endpoints:
 - `POST /v1/forecast`
 - `POST /v1/what-if`
 
-Example:
+Example forecast:
 
 ```bash
 curl -X POST http://localhost:8000/v1/forecast   -H "Content-Type: application/json"   -d @examples/canonical_request.json
 ```
+
+Canonical baseline contract (2026-03-12): expected attendance **528**, interval **497–557**,
+recommended preparation **562**, preventable surplus **168**, shortage probability **0.041**.
+
+Canonical trip-cancelled what-if (`examples/what_if_request.json`): expected attendance **540**,
+interval **512–568**, recommended preparation **575**, preventable surplus **155**, shortage
+probability **0.034**. Only this exact canonical scenario is supported when
+`ALLOW_DEMO_FIXTURE=true`; other canonical what-if requests return HTTP 422.
 
 ## Repository workflow
 

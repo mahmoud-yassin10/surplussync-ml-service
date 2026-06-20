@@ -11,5 +11,6 @@ def test_canonical_contract_is_locked() -> None:
     assert result.intervalHigh == 557
     assert result.recommendedPrep == 562
     assert result.preventableSurplus == 168
+    assert result.shortageProb == 0.041
     assert result.approvalRequired is True
     assert result.decisionStatus == "PROPOSED"
