@@ -79,7 +79,9 @@ def train(data_path: Path, output_dir: Path, seed: int = 20260312) -> dict[str, 
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--data", type=Path, default=Path("data/generated/synthetic_school_days.csv"))
+    parser.add_argument(
+        "--data", type=Path, default=Path("data/generated/synthetic_school_days.csv")
+    )
     parser.add_argument("--output", type=Path, default=Path("artifacts/models"))
     args = parser.parse_args()
     metadata = train(args.data, args.output)

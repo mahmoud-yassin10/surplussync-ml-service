@@ -10,8 +10,12 @@ dist/
 build/
 *.egg-info/
 .env
-artifacts/models/*.cbm
-artifacts/models/*.json
 data/generated/*.csv
 !data/generated/.gitkeep
-!artifacts/models/.gitkeep
+# Ignore generated model artifacts by default; allow committed production bundle
+artifacts/models/*.cbm
+!artifacts/models/attendance_point.cbm
+!artifacts/models/attendance_q10.cbm
+!artifacts/models/attendance_q90.cbm
+artifacts/models/*.json
+!artifacts/models/metadata.json

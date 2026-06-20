@@ -27,7 +27,7 @@ class ForecastFeatures(BaseModel):
     recent_attendance_14d: float = Field(default=702.0, ge=0)
 
     @model_validator(mode="after")
-    def validate_school_bounds(self) -> "ForecastFeatures":
+    def validate_school_bounds(self) -> ForecastFeatures:
         if self.eligible > self.enrolled:
             raise ValueError("eligible cannot exceed enrolled")
         return self

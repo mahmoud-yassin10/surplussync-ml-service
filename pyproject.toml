@@ -31,6 +31,7 @@ dev = [
 
 [project.scripts]
 surplussync-api = "surplussync_ml.api.main:run"
+surplussync-bootstrap = "surplussync_ml.bootstrap:main"
 surplussync-generate-data = "surplussync_ml.data.synthetic:main"
 surplussync-train = "surplussync_ml.modeling.train:main"
 
@@ -53,3 +54,7 @@ select = ["E", "F", "I", "B", "UP", "SIM"]
 python_version = "3.13"
 strict = true
 packages = ["surplussync_ml"]
+
+[[tool.mypy.overrides]]
+module = ["catboost.*", "sklearn.*", "pandas.*"]
+ignore_missing_imports = true

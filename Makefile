@@ -12,6 +12,12 @@ train: data
 api:
 	uvicorn surplussync_ml.api.main:app --reload --port 8000
 
+start:
+	sh deployment/start.sh
+
+bootstrap:
+	python -m surplussync_ml.bootstrap
+
 test:
 	pytest
 

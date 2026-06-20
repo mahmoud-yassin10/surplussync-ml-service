@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from datetime import date, datetime, timezone
+from datetime import UTC, date, datetime
 
 from .contracts import ForecastResponse
 
@@ -30,21 +30,63 @@ def canonical_forecast() -> ForecastResponse:
                 {"item": "Packaged milk", "recommended": 555},
             ],
             "influences": [
-                {"factor": "Grade 10 field trip", "direction": "down", "magnitude": 92, "note": "112 students off-campus, 09:30–14:00"},
-                {"factor": "Early dismissal", "direction": "down", "magnitude": 64, "note": "All grades released 12:45"},
-                {"factor": "Midterm examinations", "direction": "down", "magnitude": 38, "note": "Grades 11–12 alternate schedule"},
-                {"factor": "Heavy rain forecast", "direction": "down", "magnitude": 22, "note": "NWS 78% probability >1in rainfall"},
-                {"factor": "Popular menu: chicken & rice", "direction": "up", "magnitude": 14, "note": "Historical participation +6.1% vs baseline"},
-                {"factor": "Recent attendance trend", "direction": "up", "magnitude": 6, "note": "Trailing 14-day average rising"},
+                {
+                    "factor": "Grade 10 field trip",
+                    "direction": "down",
+                    "magnitude": 92,
+                    "note": "112 students off-campus, 09:30–14:00",
+                },
+                {
+                    "factor": "Early dismissal",
+                    "direction": "down",
+                    "magnitude": 64,
+                    "note": "All grades released 12:45",
+                },
+                {
+                    "factor": "Midterm examinations",
+                    "direction": "down",
+                    "magnitude": 38,
+                    "note": "Grades 11–12 alternate schedule",
+                },
+                {
+                    "factor": "Heavy rain forecast",
+                    "direction": "down",
+                    "magnitude": 22,
+                    "note": "NWS 78% probability >1in rainfall",
+                },
+                {
+                    "factor": "Popular menu: chicken & rice",
+                    "direction": "up",
+                    "magnitude": 14,
+                    "note": "Historical participation +6.1% vs baseline",
+                },
+                {
+                    "factor": "Recent attendance trend",
+                    "direction": "up",
+                    "magnitude": 6,
+                    "note": "Trailing 14-day average rising",
+                },
             ],
             "similarDays": [
-                {"date": "2025-10-23", "attendance": 541, "note": "Midterms + Gr. 9 trip"},
-                {"date": "2025-12-04", "attendance": 519, "note": "Early dismissal + storm"},
-                {"date": "2026-01-29", "attendance": 552, "note": "Exams + assembly"},
+                {
+                    "date": "2025-10-23",
+                    "attendance": 541,
+                    "note": "Midterms + Gr. 9 trip",
+                },
+                {
+                    "date": "2025-12-04",
+                    "attendance": 519,
+                    "note": "Early dismissal + storm",
+                },
+                {
+                    "date": "2026-01-29",
+                    "attendance": 552,
+                    "note": "Exams + assembly",
+                },
             ],
             "approvalRequired": True,
             "decisionStatus": "PROPOSED",
             "safetyFloorApplied": True,
-            "generatedAt": datetime.now(timezone.utc),
+            "generatedAt": datetime.now(UTC),
         }
     )
